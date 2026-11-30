@@ -1,4 +1,6 @@
-from numpy import log as ln
+#!/usr/bin/env python3
+
+from math import log as ln
 from math import ceil
 import sys
 
