@@ -46,5 +46,8 @@ parser.add_argument('--dt', default=1.0, type=float, help='Desired output rate i
 a = parser.parse_args()
 sample_rate, pgram_bpo, pgram_dt = a.fs, a.bpo, a.dt
 
-print(calc_pqram_info(sample_rate, pgram_bpo))
-print(calc_dt(sample_rate, pgram_dt))
+N, df, first_center, cutoff = calc_pqram_info(sample_rate, pgram_bpo)
+dt_achieved = calc_dt(sample_rate, pgram_dt)
+
+print('%u linear bands at %.5f Hz spacing from %.5f to %.3f Hz inclusive' % (N - 2, df, first_center, cutoff))
+print('every %.5f seconds' % dt_achieved)
