@@ -38,15 +38,18 @@ def calc_dt(sample_rate: float, pgram_dt: float) -> float:
     # Calculate the nearest quantized time delta
     return round(pgram_dt / quantized_dt) * quantized_dt
 
-parser = argparse.ArgumentParser()
-parser.add_argument('--fs', default=31250.0, type=float, help='Sample rate in samples per second')
-parser.add_argument('--bpo', default=48.0, type=float, help='Bins per octave in the log-spaced region')
-parser.add_argument('--dt', default=1.0, type=float, help='Desired output rate in seconds')
-a = parser.parse_args()
-sample_rate, pgram_bpo, pgram_dt = a.fs, a.bpo, a.dt
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--fs', default=31250.0, type=float, help='Sample rate in samples per second')
+    parser.add_argument('--bpo', default=48.0, type=float, help='Bins per octave in the log-spaced region')
+    parser.add_argument('--dt', default=1.0, type=float, help='Desired output rate in seconds')
+    a = parser.parse_args()
+    sample_rate, pgram_bpo, pgram_dt = a.fs, a.bpo, a.dt
 
-N, df, first_center, cutoff = calc_pqram_info(sample_rate, pgram_bpo)
-dt_achieved = calc_dt(sample_rate, pgram_dt)
+    N, df, first_center, cutoff = calc_pqram_info(sample_rate, pgram_bpo)
+    dt_achieved = calc_dt(sample_rate, pgram_dt)
 
-print('%u linear bands at %.5f Hz spacing from %.5f to %.3f Hz inclusive' % (N - 2, df, first_center, cutoff))
-print('every %.5f seconds' % dt_achieved)
+    print('%u linear bands at %.5f Hz spacing from %.5f to %.3f Hz inclusive' % (N - 2, df, first_center, cutoff))
+    print('every %.5f seconds' % dt_achieved)
+
+main()
