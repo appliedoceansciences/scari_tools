@@ -2,7 +2,6 @@
 
 from math import log as ln
 from math import ceil
-import sys
 import argparse
 
 def calc_df(sample_rate: float) -> float:
