@@ -32,10 +32,7 @@ def calc_pqram_info(
     return N, df, first_center, cutoff
 
 
-def calc_dt(sample_rate: float, pgram_dt: float = None) -> float:
-    if pgram_dt is None:
-        pgram_dt = 1.0
-
+def calc_dt(sample_rate: float, pgram_dt: float) -> float:
     df = calc_df(sample_rate)
     quantized_dt = 0.5 / df
 
