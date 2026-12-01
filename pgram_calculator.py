@@ -5,9 +5,7 @@ from math import ceil
 import sys
 import argparse
 
-DEFAULT_SAMPLE_RATE = 31250
-
-def calc_df(sample_rate: int = DEFAULT_SAMPLE_RATE) -> float:
+def calc_df(sample_rate: float) -> float:
     # Size of the FFT buffer in bytes on SCARI
     FFT_LENGTH = 4096
 
@@ -16,7 +14,7 @@ def calc_df(sample_rate: int = DEFAULT_SAMPLE_RATE) -> float:
 
 
 def calc_pqram_info(
-    sample_rate: int = DEFAULT_SAMPLE_RATE, pgram_bpo: float = None
+    sample_rate: float, pgram_bpo: float = None
 ) -> tuple[float, float, float, float]:
     if pgram_bpo is None:
         pgram_bpo = 48.0
@@ -36,7 +34,7 @@ def calc_pqram_info(
     return N, df, first_center, cutoff
 
 
-def calc_dt(sample_rate: int = DEFAULT_SAMPLE_RATE, pgram_dt: float = None) -> float:
+def calc_dt(sample_rate: float, pgram_dt: float = None) -> float:
     if pgram_dt is None:
         pgram_dt = 1.0
 
