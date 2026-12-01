@@ -14,10 +14,8 @@ def calc_df(sample_rate: float) -> float:
 
 
 def calc_pqram_info(
-    sample_rate: float, pgram_bpo: float = None
+    sample_rate: float, pgram_bpo: float
 ) -> tuple[float, float, float, float]:
-    if pgram_bpo is None:
-        pgram_bpo = 48.0
 
     # Number of linear bands
     N = ceil(pgram_bpo / ln(2))
