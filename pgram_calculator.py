@@ -3,9 +3,9 @@
 from math import log as ln
 from math import ceil
 import sys
+import argparse
 
 DEFAULT_SAMPLE_RATE = 31250
-
 
 def calc_df(sample_rate: int = DEFAULT_SAMPLE_RATE) -> float:
     # Size of the FFT buffer in bytes on SCARI
@@ -46,19 +46,12 @@ def calc_dt(sample_rate: int = DEFAULT_SAMPLE_RATE, pgram_dt: float = None) -> f
     # Calculate the nearest quantized time delta
     return round(pgram_dt / quantized_dt) * quantized_dt
 
-
-sample_rate = DEFAULT_SAMPLE_RATE
-num_args = len(sys.argv)
-pgram_bpo = None
-pgram_dt = None
-
-if num_args > 1:
-    sample_rate = int(sys.argv[1])
-if num_args > 2:
-    pgram_bpo = float(sys.argv[2])
-if num_args > 3:
-    pgram_dt = float(sys.argv[3])
-
+parser = argparse.ArgumentParser()
+parser.add_argument('--fs', default=31250.0, type=float, help='Sample rate in samples per second')
+parser.add_argument('--bpo', default=48.0, type=float, help='Bins per octave in the log-spaced region')
+parser.add_argument('--dt', default=1.0, type=float, help='Desired output rate in seconds')
+a = parser.parse_args()
+sample_rate, pgram_bpo, pgram_dt = a.fs, a.bpo, a.dt
 
 print(calc_pqram_info(sample_rate, pgram_bpo))
 print(calc_dt(sample_rate, pgram_dt))
