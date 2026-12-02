@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 
 from math import log as ln
-from math import ceil
+from math import ceil, log2
 import argparse
 
-def calc_df(sample_rate: float) -> float:
-    # Size of the FFT buffer in bytes on SCARI
-    FFT_LENGTH = 4096
+# Size of the FFT buffer in bytes on SCARI
+FFT_LENGTH = 4096
 
+def calc_df(sample_rate: float) -> float:
     # Frequency delta in the linear region
     return sample_rate / FFT_LENGTH
 
 
 def calc_pqram_info(
     sample_rate: float, pgram_bpo: float
-) -> tuple[float, float, float, float]:
+) -> tuple[float, float, float, float, int, float]:
 
-    # Number of linear bands
+    # Number of linear bins
     N = ceil(pgram_bpo / ln(2))
 
     df = calc_df(sample_rate)
@@ -28,7 +28,11 @@ def calc_pqram_info(
     # this is the highest linear frequency before going into the log domain
     cutoff = df * N
 
-    return N, df, first_center, cutoff
+    n_log_bins = ceil(pgram_bpo * log2(FFT_LENGTH / (2 * N)))
+
+    max_freq = sample_rate / 2
+
+    return N, df, first_center, cutoff, n_log_bins, max_freq
 
 
 def calc_dt(sample_rate: float, pgram_dt: float) -> float:
@@ -46,10 +50,10 @@ def main():
     a = parser.parse_args()
     sample_rate, pgram_bpo, pgram_dt = a.fs, a.bpo, a.dt
 
-    N, df, first_center, cutoff = calc_pqram_info(sample_rate, pgram_bpo)
+    N, df, first_center, cutoff, n_log_bins, max_freq = calc_pqram_info(sample_rate, pgram_bpo)
     dt_achieved = calc_dt(sample_rate, pgram_dt)
 
-    print('%u linear bands at %.5f Hz spacing from %.5f to %.3f Hz inclusive' % (N - 2, df, first_center, cutoff))
+    print('%u linear bands at %.5f Hz spacing from %.5f to %.3f Hz inclusive with %d log bins and a max freqency of %.3f' % (N - 2, df, first_center, cutoff, n_log_bins, max_freq))
     print('every %.5f seconds' % dt_achieved)
 
 main()
