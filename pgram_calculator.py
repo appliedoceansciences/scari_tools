@@ -26,7 +26,7 @@ def calc_pqram_info(
 
     # Linear cutoff frequency counting from zero
     # this is the highest linear frequency before going into the log domain
-    cutoff = df * (N - 1)
+    cutoff = df * N
 
     n_log_bins = ceil(pgram_bpo * log2(FFT_LENGTH / (2 * N)))
 
